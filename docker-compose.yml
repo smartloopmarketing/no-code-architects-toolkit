@@ -4,6 +4,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - APP_DOMAIN=${APP_DOMAIN}
+        - APP_URL=${APP_URL}
+        - APP_NAME=${APP_NAME}
+        - APP_DEBUG=${APP_DEBUG}
+        - API_KEY=${API_KEY}
+        - S3_ACCESS_KEY=${S3_ACCESS_KEY}
+        - S3_SECRET_KEY=${S3_SECRET_KEY}
+        - S3_ENDPOINT_URL=${S3_ENDPOINT_URL}
+        - S3_REGION=${S3_REGION}
+        - S3_BUCKET_NAME=${S3_BUCKET_NAME}
+        - SSL_EMAIL=${SSL_EMAIL}
     env_file:
       - .env
     ports:
