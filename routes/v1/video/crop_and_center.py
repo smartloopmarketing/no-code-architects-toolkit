@@ -44,7 +44,7 @@ logger = logging.getLogger(__name__)
 def video_crop_and_center(job_id, data):
     """Crop video from bottom and center on black background with cinematic letterbox effect."""
     video_url = data['video_url']
-    crop_amount = data.get('crop_amount', 600)
+    crop_amount = data.get('crop_amount', 400)
 
     # Extract encoding settings with defaults
     video_codec = data.get('video_codec', 'libx264')
@@ -84,3 +84,4 @@ def video_crop_and_center(job_id, data):
     except Exception as e:
         logger.error(f"Job {job_id}: Error during crop-and-center process - {str(e)}")
         return str(e), "/v1/video/crop-and-center", 500
+f
