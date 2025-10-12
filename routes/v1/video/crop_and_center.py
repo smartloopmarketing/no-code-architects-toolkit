@@ -84,4 +84,3 @@ def video_crop_and_center(job_id, data):
     except Exception as e:
         logger.error(f"Job {job_id}: Error during crop-and-center process - {str(e)}")
         return str(e), "/v1/video/crop-and-center", 500
-f
