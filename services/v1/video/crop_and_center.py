@@ -17,7 +17,8 @@
 import os
 import logging
 import subprocess
-from services.file_management import download_file, generate_output_filename
+from services.file_management import download_file
+from config import LOCAL_STORAGE_PATH
 
 logger = logging.getLogger(__name__)
 
@@ -50,11 +51,12 @@ def crop_and_center_video(
     logger.info(f"Job {job_id}: Cropping and centering video from {video_url}")
 
     # Download video
-    input_filename = download_file(video_url, job_id)
+    input_filename = download_file(video_url, os.path.join(LOCAL_STORAGE_PATH, f"{job_id}_input"))
     logger.info(f"Job {job_id}: Downloaded video to {input_filename}")
 
     # Generate output filename
-    output_filename = generate_output_filename(input_filename, job_id, suffix="_cropped_centered")
+    _, ext = os.path.splitext(input_filename)
+    output_filename = os.path.join(LOCAL_STORAGE_PATH, f"{job_id}_cropped_centered{ext}")
 
     try:
         # Get video dimensions
