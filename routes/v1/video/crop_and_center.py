@@ -44,7 +44,7 @@ logger = logging.getLogger(__name__)
 def video_crop_and_center(job_id, data):
     """Crop video from bottom and center on black background with cinematic letterbox effect."""
     video_url = data['video_url']
-    crop_amount = data.get('crop_amount', 400)
+    crop_amount = data.get('crop_amount', 550)
 
     # Extract encoding settings with defaults
     video_codec = data.get('video_codec', 'libx264')
