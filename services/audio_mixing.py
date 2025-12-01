@@ -27,7 +27,7 @@ def get_duration(file_path):
     result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     return float(result.stdout)
 
-def process_audio_mixing(video_url, audio_url, video_vol, audio_vol, output_length, job_id, webhook_url=None):
+def process_audio_mixing(video_url, audio_url, video_vol, audio_vol, output_length, include_original_sound, job_id, webhook_url=None):
     video_path = download_file(video_url, STORAGE_PATH)
     audio_path = download_file(audio_url, STORAGE_PATH)
     output_path = os.path.join(STORAGE_PATH, f"{job_id}.mp4")
@@ -51,11 +51,20 @@ def process_audio_mixing(video_url, audio_url, video_vol, audio_vol, output_leng
     if output_length == 'audio' and audio_duration > video_duration:
         cmd.extend(['-stream_loop', '-1'])  # Loop video only if output_length is 'audio' and audio is longer
 
-    # Audio settings
-    audio_filter = f'[1:a]volume={audio_vol/100}'
-    if output_length == 'video':
-        audio_filter += f',atrim=duration={video_duration}'
-    audio_filter += '[a]'
+    # Audio settings - different logic based on include_original_sound flag
+    if include_original_sound:
+        # Mix both original video audio and sound effects
+        audio_filter = f'[0:a]volume={video_vol/100}[v];[1:a]volume={audio_vol/100}'
+        if output_length == 'video':
+            audio_filter += f',atrim=duration={video_duration}'
+        audio_filter += '[s];[v][s]amix=inputs=2:duration=first[a]'
+    else:
+        # Replace original audio with sound effects only
+        audio_filter = f'[1:a]volume={audio_vol/100}'
+        if output_length == 'video':
+            audio_filter += f',atrim=duration={video_duration}'
+        audio_filter += '[a]'
+
     cmd.extend(['-filter_complex', audio_filter])
 
     # Output settings

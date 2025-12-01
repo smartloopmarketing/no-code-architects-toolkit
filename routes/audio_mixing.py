@@ -36,6 +36,7 @@ logger = logging.getLogger(__name__)
         "video_vol": {"type": "number", "minimum": 0, "maximum": 100},
         "audio_vol": {"type": "number", "minimum": 0, "maximum": 100},
         "output_length": {"type": "string", "enum": ["video", "audio"]},
+        "include_original_sound": {"type": "boolean"},
         "webhook_url": {"type": "string", "format": "uri"},
         "id": {"type": "string"}
     },
@@ -49,6 +50,7 @@ def audio_mixing(job_id, data):
     video_vol = data.get('video_vol', 100)
     audio_vol = data.get('audio_vol', 100)
     output_length = data.get('output_length', 'video')
+    include_original_sound = data.get('include_original_sound', True)
     webhook_url = data.get('webhook_url')
     id = data.get('id')
 
@@ -57,7 +59,7 @@ def audio_mixing(job_id, data):
     try:
         # Process audio and video mixing
         output_filename = process_audio_mixing(
-            video_url, audio_url, video_vol, audio_vol, output_length, job_id, webhook_url
+            video_url, audio_url, video_vol, audio_vol, output_length, include_original_sound, job_id, webhook_url
         )
 
         # Upload the mixed file using the unified upload_file() method
